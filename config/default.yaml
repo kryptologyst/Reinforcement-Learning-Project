@@ -1,0 +1,82 @@
+# Default configuration for RL training
+default:
+  # Environment settings
+  env_name: "FrozenLake-v1"
+  render_mode: null
+  max_episode_steps: 1000
+  
+  # Training parameters
+  episodes: 1000
+  alpha: 0.1  # Learning rate
+  gamma: 0.99  # Discount factor
+  epsilon: 0.1  # Exploration rate
+  
+  # Algorithm-specific settings
+  algorithms:
+    td0:
+      alpha: 0.1
+      gamma: 0.99
+    qlearning:
+      alpha: 0.1
+      gamma: 0.99
+      epsilon: 0.1
+    sarsa:
+      alpha: 0.1
+      gamma: 0.99
+      epsilon: 0.1
+    dqn:
+      lr: 0.001
+      gamma: 0.99
+      epsilon: 0.1
+      buffer_size: 100000
+      batch_size: 64
+      target_update_freq: 1000
+    rainbow:
+      lr: 0.001
+      gamma: 0.99
+      epsilon: 0.1
+      buffer_size: 100000
+      batch_size: 64
+      n_atoms: 51
+      v_min: -10.0
+      v_max: 10.0
+    sac:
+      lr: 0.0003
+      gamma: 0.99
+      tau: 0.005
+      alpha: 0.2
+      buffer_size: 1000000
+      batch_size: 256
+  
+  # Environment-specific settings
+  environments:
+    FrozenLake-v1:
+      is_slippery: false
+    CartPole-v1:
+      max_episode_steps: 500
+    MountainCar-v0:
+      max_episode_steps: 200
+    GridWorld:
+      size: 5
+      goal_reward: 10.0
+      step_penalty: -0.1
+      obstacle_penalty: -1.0
+    MultiArmedBandit:
+      n_arms: 10
+      reward_std: 1.0
+  
+  # Logging and output
+  logging:
+    level: INFO
+    tensorboard: true
+    wandb: false
+    checkpoint_freq: 1000
+  
+  # Visualization
+  visualization:
+    plot_learning_curves: true
+    plot_value_function: true
+    plot_q_function: true
+    save_plots: true
+    plot_format: "png"
+    dpi: 300
